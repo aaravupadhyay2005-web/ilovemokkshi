@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf4eb">
+  <meta name="description" content="A birthday countdown and seven little love coupons for Mokkshi, from Aarav.">
+  <title>For Mokkshi ♡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf4eb;
+      --rose: #f8e6e4;
+      --ink: #45252d;
+      --muted: #79575c;
+      --wine: #722d43;
+      --line: #e6cdca;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 var(--sans);
+    }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+    h1:focus, button:focus, a:focus { scroll-margin-block: 1rem; }
+
+    .view { animation: arrive .36s ease-out both; }
+    .home {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      grid-template-rows: 1fr auto;
+      gap: 20px;
+      padding: 20px 16px 16px;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    .letter {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 44px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: radial-gradient(ellipse at 50% 40%, #fff8f1 20%, var(--rose) 100%);
+      text-align: center;
+    }
+    .letter::before {
+      position: absolute;
+      z-index: -1;
+      inset: 7px;
+      border: 1px solid rgba(114, 45, 67, .15);
+      border-radius: 5px;
+      content: "";
+    }
+    .letter-content { position: relative; z-index: 1; width: min(100%, 660px); }
+    .seal {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 20px;
+      border: 1px solid #b98590;
+      border-radius: 50%;
+      outline: 1px solid #dbb4bc;
+      outline-offset: 4px;
+      background: #f4d9dd;
+      color: var(--wine);
+      font: 1.85rem/1 Georgia, serif;
+      transform: rotate(-12deg);
+    }
+    .eyebrow, .date, .unit, .ticket-number, .stamp {
+      font-size: .7rem;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow, .date { color: var(--wine); }
+    .letter h1 {
+      margin: 14px 0 18px;
+      font-size: clamp(2.7rem, 8.5vw, 6rem);
+      letter-spacing: -.065em;
+    }
+    .letter h1 em { color: var(--wine); font-weight: 400; }
+    .date { display: flex; justify-content: center; align-items: center; gap: 12px; }
+    .date::before, .date::after { width: 25px; height: 1px; background: #c898a0; content: ""; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(5px, 1.8vw, 12px);
+      max-width: 454px;
+      margin: 26px auto 20px;
+    }
+    .countdown > div {
+      padding: 12px 2px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fffaf4;
+      box-shadow: 0 3px 10px #722d4309;
+    }
+    .value {
+      display: block;
+      color: var(--wine);
+      font: clamp(1.3rem, 5.2vw, 2.85rem)/1.18 var(--serif);
+      font-variant-numeric: tabular-nums;
+    }
+    .unit { display: block; margin-top: 4px; color: var(--muted); font-size: .57rem; letter-spacing: .06em; }
+    .support { margin: 18px auto 22px; color: var(--muted); font-size: .94rem; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--wine);
+      box-shadow: 0 4px 12px #722d4319;
+      color: #fff8f3;
+      font-weight: 600;
+      font-size: .88rem;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .button:hover { background: #582034; }
+    .button:active { transform: scale(.98); }
+    .secondary { background: transparent; border-color: #d6b4b7; box-shadow: none; color: var(--wine); }
+    .secondary:hover { background: var(--rose); }
+    .button:disabled { background: #eee0da; box-shadow: none; color: #715e5f; cursor: default; }
+    footer { text-align: center; color: var(--muted); font: italic 1rem/1.45 var(--serif); }
+    .float {
+      position: absolute;
+      color: #a05268;
+      opacity: .37;
+      font: 1.5rem/1 Georgia, serif;
+      pointer-events: none;
+      animation: drift 7s ease-in-out infinite alternate;
+    }
+    .float:nth-child(1) { top: 15%; left: 9%; }
+    .float:nth-child(2) { top: 27%; right: 10%; animation-delay: -3s; font-size: 1rem; }
+    .float:nth-child(3) { bottom: 14%; right: 12%; animation-delay: -5s; }
+    .float:nth-child(4) { bottom: 20%; left: 14%; animation-delay: -2s; font-size: 1rem; }
+
+    /* Wallet and perforated tickets */
+    .wallet {
+      max-width: 1120px;
+      margin: auto;
+      padding: 24px 16px 32px;
+      padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    .wallet nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .wallet nav .button { padding-inline: 13px; }
+    .wallet header { margin: 38px auto 28px; text-align: center; }
+    .wallet h1 { margin-bottom: 10px; color: var(--wine); font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -.055em; }
+    .wallet header p, .ticket p, .dialog-copy { color: var(--muted); }
+    .tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 15px; }
+    .ticket {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff9f2;
+      box-shadow: 0 5px 13px #722d4309;
+    }
+    .ticket-body { flex: 1; padding: 19px 20px 18px; }
+    .ticket-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--wine); }
+    .ticket-icon { font: 1.45rem/1 Georgia, serif; }
+    .ticket h2 { margin-bottom: 8px; font-size: 1.65rem; }
+    .ticket p { font-size: .91rem; }
+    .ticket-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px dashed #cfacaf;
+      border-radius: 0 0 11px 11px;
+      background: #faece8;
+    }
+    .ticket-actions::before, .ticket-actions::after {
+      position: absolute;
+      top: -7px;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
+    .ticket-actions::before { left: -7px; border-left-color: transparent; }
+    .ticket-actions::after { right: -7px; border-right-color: transparent; }
+    .remaining { font-size: .81rem; font-weight: 600; color: var(--wine); }
+    .stamp {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 6px;
+      border: 1px solid currentColor;
+      border-radius: 3px;
+      color: var(--wine);
+      font-size: .61rem;
+      transform: rotate(-4deg);
+    }
+    .wallet footer { margin-top: 28px; }
+    .notice {
+      margin-bottom: 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--rose);
+      color: var(--ink);
+    }
+    .notice a { display: inline-flex; min-height: 44px; align-items: center; color: var(--wine); font-weight: 650; }
+
+    /* Confirmation, history and effects */
+    dialog {
+      width: min(440px, calc(100% - 32px));
+      max-height: 80vh;
+      max-height: 80dvh;
+      overflow: auto;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff9f2;
+      box-shadow: 0 20px 70px #45252d38;
+      color: var(--ink);
+    }
+    dialog[open] { animation: arrive .25s ease-out both; }
+    dialog::backdrop { background: #45252d65; }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog h2 { margin-bottom: 12px; color: var(--wine); font-size: 2rem; }
+    .dialog-copy { margin-top: 10px; font-size: .93rem; }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .history-list { margin: 0; padding: 0; list-style: none; }
+    .history-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .history-list time { display: block; color: var(--muted); font-size: .81rem; }
+    .effects { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 10px;
+      border-radius: 2px;
+      animation: fall var(--fall-time) var(--delay) ease-in both;
+    }
+    .redeemed-heart {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      color: var(--wine);
+      font: 3rem/1 Georgia, serif;
+      animation: lift .85s ease-out both;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes drift { to { transform: translate(5px, -12px) rotate(12deg); } }
+    @keyframes fall { to { transform: translate(var(--sway), 102vh) rotate(440deg); opacity: .1; } }
+    @keyframes lift {
+      from { transform: translate(-50%, 10px) scale(.65); opacity: .3; }
+      35% { opacity: 1; }
+      to { transform: translate(-50%, -64px) scale(1.2); opacity: 0; }
+    }
+    @media (min-width: 600px) {
+      .home {
+        padding: max(26px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right))
+                 max(22px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left));
+      }
+      .letter { padding: 60px 28px; }
+      .letter::before { inset: 12px; }
+      .countdown > div { padding: 16px 4px 12px; }
+      .unit { font-size: .67rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="home view" id="home" aria-labelledby="home-title">
+      <div class="letter">
+        <div aria-hidden="true">
+          <span class="float">♡</span><span class="float">♡</span>
+          <span class="float">♡</span><span class="float">♡</span>
+        </div>
+        <div class="letter-content">
+          <span class="seal" aria-hidden="true">♡</span>
+          <p class="eyebrow">Just for you, Mokkshi ♡</p>
+          <h1 id="home-title" tabindex="-1">Counting down<br> to <em>your day.</em></h1>
+          <p class="date"><time id="birthday-date" datetime="2027-01-19T00:00:00+05:30">19 January 2027</time></p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Time until Mokkshi’s birthday">
+            <div><span class="value" id="days">–</span><span class="unit">Days</span></div>
+            <div><span class="value" id="hours">–</span><span class="unit">Hours</span></div>
+            <div><span class="value" id="minutes">–</span><span class="unit">Minutes</span></div>
+            <div><span class="value" id="seconds">–</span><span class="unit">Seconds</span></div>
+          </div>
+          <p class="support" id="home-note" aria-live="polite">A little closer to celebrating my favourite person.</p>
+          <a class="button" href="#coupons">Your Love Coupons ♡</a>
+          <noscript><p class="support">Enable JavaScript to use the countdown and love coupons.</p></noscript>
+        </div>
+      </div>
+      <footer>Made with love, Aarav.</footer>
+    </section>
+
+    <section class="wallet view" id="wallet" aria-labelledby="wallet-title" hidden>
+      <nav aria-label="Coupon wallet">
+        <a class="button secondary" href="#countdown">← Back to Countdown</a>
+        <button class="button secondary" id="show-history" type="button">Redemption history</button>
+      </nav>
+      <header>
+        <h1 id="wallet-title" tabindex="-1">Your Little Love Coupons</h1>
+        <p>Seven little things to make your days happier.</p>
+      </header>
+      <p class="notice" id="storage-notice" role="status" hidden>Storage is unavailable. Redemptions may reset when you refresh or close this page.</p>
+      <div class="notice" id="redemption-notice" hidden>
+        <p id="redemption-status" role="status"></p>
+        <a id="whatsapp-link" target="_blank" rel="noopener noreferrer">Open WhatsApp again ↗</a>
+      </div>
+      <div class="tickets" id="tickets"></div>
+      <footer>No expiry dates. Just a little something to make your days happier.</footer>
+    </section>
+  </main>
+
+  <template id="ticket-template">
+    <article class="ticket">
+      <div class="ticket-body">
+        <div class="ticket-meta"><span class="ticket-number"></span><span class="ticket-icon" aria-hidden="true"></span></div>
+        <h2></h2>
+        <p></p>
+        <span class="stamp" hidden>Fully Redeemed</span>
+      </div>
+      <div class="ticket-actions">
+        <span class="remaining"></span>
+        <button class="button redeem" type="button">Redeem</button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+    <h2 id="confirm-title">Redeem this coupon?</h2>
+    <p><strong id="selected-coupon"></strong></p>
+    <p class="dialog-copy" id="confirm-copy">Confirm to record your redemption and open a prepared chat with Aarav. Tap Send in WhatsApp when you’re ready.</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="button secondary" autofocus>Cancel</button></form>
+      <button class="button" id="confirm-redemption" type="button">Confirm</button>
+    </div>
+  </dialog>
+
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <h2 id="history-title">Redemption history</h2>
+    <p class="dialog-copy" id="history-empty">Your redeemed coupons will appear here.</p>
+    <ol class="history-list" id="history-list"></ol>
+    <form class="dialog-actions" method="dialog"><button class="button" autofocus>Close</button></form>
+  </dialog>
+
+  <div class="effects" id="effects" aria-hidden="true"></div>
+
+  <script>
+    'use strict';
+
+    // Site settings and coupon catalogue. A null limit means unlimited uses.
+    const byId = (id) => document.getElementById(id);
+    const birthday = Date.parse(byId('birthday-date').dateTime);
+    const whatsappNumber = '919324841972';
+    const storageKey = 'mokkshi-birthday:wallet:v1';
+    const coupons = [
+      { id: '01', icon: '♡', name: 'Kiss Pass', limit: null,
+        description: 'As many kisses as you want, whenever you want.' },
+      { id: '02', icon: '✧', name: 'A Date, Planned by Me', limit: 3,
+        description: 'A cute little date where you don’t have to plan a single thing. Just show up, I’ll take care of the rest.' },
+      { id: '03', icon: '♔', name: 'You Win', limit: 5,
+        description: 'For one of our silly little arguments. You’re right, I’m wrong, and we’re getting food after.' },
+      { id: '04', icon: '✿', name: 'I’m Always Here', limit: null,
+        description: 'Whether you need to talk, cry, vent or just be held, you’ve got me. No questions asked.' },
+      { id: '05', icon: '☾', name: 'Stay a Little Longer', limit: null,
+        description: 'For when it’s time to leave but you want a little more time together.' },
+      { id: '06', icon: '❧', name: 'Your Favourite Food', limit: null,
+        description: 'Whatever you’re craving, wherever it’s from. My treat.' },
+      { id: '07', icon: '✦', name: 'A Fun FaceTime Call', limit: null,
+        description: 'A call just for us to laugh, gossip, be stupid together and talk about absolutely anything.' },
+    ];
+
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const home = byId('home');
+    const wallet = byId('wallet');
+    const countdown = byId('countdown');
+    const homeTitle = byId('home-title');
+    const confirmDialog = byId('confirm-dialog');
+    const historyDialog = byId('history-dialog');
+    const timerFields = ['days', 'hours', 'minutes', 'seconds'].map(byId);
+    let birthdayRevealed = false;
+    let confettiShown = false;
+    let countdownTimeout;
+    let activeCoupon = null;
+    let storageAvailable = true;
+    let walletState = { remaining: {}, history: [] };
+    const ticketViews = new Map();
+
+    // Birthday countdown and hash-based navigation.
+    function updateCountdown() {
+      clearTimeout(countdownTimeout);
+      const milliseconds = birthday - Date.now();
+      if (milliseconds <= 0) {
+        if (!birthdayRevealed) {
+          birthdayRevealed = true;
+          countdown.hidden = true;
+          homeTitle.textContent = 'Happy Birthday, Mokkshi!';
+          byId('home-note').textContent = 'I’m so happy I get to celebrate you. ♡';
+        }
+        if (!home.hidden && !document.hidden && !confettiShown) {
+          confettiShown = true;
+          celebrateBirthday();
+        }
+        return;
+      }
+
+      const total = Math.ceil(milliseconds / 1000);
+      const values = [
+        Math.floor(total / 86400), Math.floor(total / 3600) % 24,
+        Math.floor(total / 60) % 60, total % 60,
+      ];
+      timerFields.forEach((field, index) => {
+        const value = String(values[index]).padStart(2, '0');
+        if (field.textContent !== value) field.textContent = value;
+      });
+      countdownTimeout = setTimeout(updateCountdown, milliseconds % 1000 || 1000);
+    }
+
+    function showView(moveFocus = false) {
+      const showWallet = location.hash === '#coupons';
+      if (confirmDialog.open) confirmDialog.close();
+      if (historyDialog.open) historyDialog.close();
+      home.hidden = showWallet;
+      wallet.hidden = !showWallet;
+      updateCountdown();
+      if (moveFocus) {
+        window.scrollTo(0, 0);
+        (showWallet ? byId('wallet-title') : homeTitle).focus({ preventScroll: true });
+      }
+    }
+
+    function celebrateBirthday() {
+      if (reducedMotion.matches) return;
+      const colours = ['#ad5772', '#e2a9ae', '#bc8d60', '#ebc5bf'];
+      const pieces = document.createDocumentFragment();
+      for (let index = 0; index < 32; index += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.style.left = (3 + Math.random() * 94) + '%';
+        piece.style.background = colours[index % colours.length];
+        piece.style.setProperty('--fall-time', (2 + Math.random() * 1.4) + 's');
+        piece.style.setProperty('--delay', (Math.random() * .65) + 's');
+        piece.style.setProperty('--sway', (Math.random() * 140 - 70) + 'px');
+        piece.addEventListener('animationend', () => piece.remove(), { once: true });
+        pieces.append(piece);
+      }
+      byId('effects').append(pieces);
+    }
+
+    function animateRedemption() {
+      if (reducedMotion.matches) return;
+      const heart = document.createElement('span');
+      heart.className = 'redeemed-heart';
+      heart.textContent = '♡';
+      heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      byId('effects').append(heart);
+    }
+
+    // A single storage record keeps remaining uses and history together.
+    function showStorageNotice() {
+      storageAvailable = false;
+      byId('storage-notice').hidden = false;
+    }
+
+    function readWallet() {
+      if (!storageAvailable) return;
+      let raw;
+      try {
+        raw = localStorage.getItem(storageKey);
+      } catch {
+        showStorageNotice();
+        return;
+      }
+
+      let saved;
+      try {
+        saved = JSON.parse(raw);
+      } catch {
+        return;
+      }
+
+      const remaining = {};
+      for (const coupon of coupons) {
+        const uses = saved?.remaining?.[coupon.id];
+        if (coupon.limit !== null && Number.isInteger(uses) && uses >= 0 && uses <= coupon.limit) {
+          remaining[coupon.id] = uses;
+        }
+      }
+      const history = Array.isArray(saved?.history) ? saved.history.filter((entry) =>
+        typeof entry?.name === 'string' && typeof entry.date === 'string' && Number.isFinite(Date.parse(entry.date))
+      ) : [];
+      walletState = { remaining, history };
+    }
+
+    function saveWallet() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(walletState));
+      } catch {
+        showStorageNotice();
+      }
+    }
+
+    function remainingUses(coupon) {
+      return coupon.limit === null ? null : (walletState.remaining[coupon.id] ?? coupon.limit);
+    }
+
+    function createTickets() {
+      const template = byId('ticket-template');
+      for (const coupon of coupons) {
+        const ticket = template.content.firstElementChild.cloneNode(true);
+        ticket.querySelector('.ticket-number').textContent = coupon.id;
+        ticket.querySelector('.ticket-icon').textContent = coupon.icon;
+        ticket.querySelector('h2').textContent = coupon.name;
+        ticket.querySelector('p').textContent = coupon.description;
+        const button = ticket.querySelector('.redeem');
+        button.setAttribute('aria-label', 'Redeem ' + coupon.name);
+        button.addEventListener('click', () => openConfirmation(coupon));
+        ticketViews.set(coupon.id, {
+          button, remaining: ticket.querySelector('.remaining'), stamp: ticket.querySelector('.stamp'),
+        });
+        byId('tickets').append(ticket);
+      }
+    }
+
+    function renderTickets() {
+      for (const coupon of coupons) {
+        const view = ticketViews.get(coupon.id);
+        const uses = remainingUses(coupon);
+        view.remaining.textContent = uses === null ? 'Unlimited uses' : uses + ' remaining';
+        view.stamp.hidden = uses !== 0;
+        view.button.disabled = uses === 0;
+      }
+    }
+
+    function renderHistory() {
+      const list = byId('history-list');
+      list.replaceChildren();
+      byId('history-empty').hidden = walletState.history.length !== 0;
+      const formatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      for (const entry of [...walletState.history].reverse()) {
+        const item = document.createElement('li');
+        const time = document.createElement('time');
+        time.dateTime = entry.date;
+        time.textContent = formatter.format(new Date(entry.date));
+        item.append(entry.name, time);
+        list.append(item);
+      }
+    }
+
+    function openConfirmation(coupon) {
+      if (confirmDialog.open) return;
+      readWallet();
+      renderTickets();
+      if (remainingUses(coupon) === 0) return;
+      activeCoupon = coupon;
+      byId('selected-coupon').textContent = coupon.name;
+      confirmDialog.showModal();
+    }
+
+    function confirmRedemption() {
+      const coupon = activeCoupon;
+      if (!coupon || !confirmDialog.open) return;
+      // Clear the selection synchronously so a second click cannot redeem again.
+      activeCoupon = null;
+      readWallet();
+      const uses = remainingUses(coupon);
+      if (uses === 0) {
+        confirmDialog.close();
+        renderTickets();
+        byId('show-history').focus();
+        return;
+      }
+
+      if (uses !== null) walletState.remaining[coupon.id] = uses - 1;
+      walletState.history.push({ name: coupon.name, date: new Date().toISOString() });
+      saveWallet();
+
+      const message = 'Hi baby, I’m redeeming my ' + coupon.name + ' coupon! ♡';
+      const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+      byId('whatsapp-link').href = url;
+      byId('redemption-notice').hidden = false;
+      byId('redemption-status').textContent =
+        coupon.name + ' redeemed here. Tap Send in WhatsApp to message Aarav. Delivery can be checked in WhatsApp.';
+      confirmDialog.close();
+      renderTickets();
+      if (remainingUses(coupon) === 0) byId('whatsapp-link').focus();
+      animateRedemption();
+      // Open directly from the user gesture so mobile browsers can hand off to WhatsApp.
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    readWallet();
+    createTickets();
+    renderTickets();
+    showView();
+    window.addEventListener('hashchange', () => showView(true));
+    document.addEventListener('visibilitychange', updateCountdown);
+    window.addEventListener('pageshow', updateCountdown);
+    window.addEventListener('storage', (event) => {
+      if (event.key !== storageKey && event.key !== null) return;
+      readWallet();
+      renderTickets();
+      if (historyDialog.open) renderHistory();
+    });
+    confirmDialog.addEventListener('close', () => {
+      if (!confirmDialog.open) activeCoupon = null;
+    });
+    byId('confirm-redemption').addEventListener('click', confirmRedemption);
+    byId('show-history').addEventListener('click', () => {
+      readWallet();
+      renderHistory();
+      historyDialog.showModal();
+    });
+  </script>
+</body>
+</html>
